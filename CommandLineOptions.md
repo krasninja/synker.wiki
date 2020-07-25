@@ -1,6 +1,6 @@
 In general for application there are two main configuration options.
 
-*`-p, --profiles - Profiles`*
+**`-p, --profiles - Profiles`**
 
 This is the file or directory where application options profiles are placed. Example:
 
