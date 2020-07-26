@@ -53,6 +53,9 @@ A property can be applied depends on current user operation system. For example 
 
 ### `add-files-to-bundle`
 
-| Property | Is Required | Description |
+| Property | Is Required | Type | Examples | Description |
 | --- | --- | --- |
-| id | 
+| base-path | yes | *string* | `D:\test\`, `${folder:ApplicationData}\Code\User\`, `~/config/test/` | The base path of all setting files within target. |
+| files | yes | *string[]* | `~/ConEmu.xml` | The files patterns to be added to bundle. It should use relative path to `base-path`. |
+| skip-if-not-exists | no | *bool* | `yes` | Do not stop bundle processing if specific files do not exist. |
+| exclude-patterns | no | *string[]* | `.temp$` | Regular expression patterns 
