@@ -50,6 +50,17 @@ A property can be applied depends on current user operation system. For example 
   - `linuxarm64` for ARM x64 platform;
 - `macos` for macOS operation system.
 
+## String Replacers
+
+You can specify special string replaces in profile setup. The general format is `${name:arg1:arg2}`. There are following replacers available:
+
+- `folder`. The special system defined folders.
+  - `CommonApplicationData`. The directory that serves as a common repository for application-specific data that is used by all users.
+  - `CommonProgramFiles`. The directory for components that are shared across applications.
+  - `System`. The System directory.
+  - `UserProfile`. The user's profile folder.
+- `env`. Put environment variable.
+
 ## Targets
 
 ### `add-files-to-bundle`
@@ -58,7 +69,11 @@ The target adds the specific files to a bundle.
 
 | Property | Is Required | Type | Examples | Description |
 | --- | --- | --- | --- | --- |
-| base-path | yes | *string* | `D:\test\`, `${folder:ApplicationData}\Code\User\`, `~/config/test/` | The base path of all setting files within target. |
+| base-path | yes | *string* | `D:\test\`, `${folder:ApplicationData}\Code\`, `~/config/test/` | The base path of all setting files within target. |
 | files | yes | *string[]* | `~/ConEmu.xml` | The files patterns to be added to bundle. It should use relative path to `base-path`. |
 | skip-if-not-exists | no | *bool* | `yes` | Do not stop bundle processing if specific files do not exist. |
-| exclude-patterns | no | *string[]* | `.temp$` | Regular expression patterns 
+| exclude-patterns | no | *string[]* | `.temp$` | Regular expression patterns. If full file name (path plus file name) matches the pattern then the file will not be added to a bundle |
+
+## Conditions
+
+### `check-files-existence`
