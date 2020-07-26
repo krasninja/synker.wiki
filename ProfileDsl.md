@@ -1,10 +1,11 @@
 The Synker Domain Specific Language (DSL) allows to write rule to specify how application settings are stored. The YAML itself is the array of profiles. Every profile has general properties and list of targets. Target specifies a set of files (usually) to be added to a bundle. The general properties are:
 
-| Property | Is Required | Description |
-| --- | --- | --- |
-| id | yes | Profile identifier. It is shown in logs and should be unique. The identifier is used to generate bundle name. |
-| name | yes | Short profile (application) name. |
-| description | no | Application description. |
+| Property | Is Required | Type | Description |
+| --- | --- | --- | --- |
+| id | yes | *string* | Profile identifier. It is shown in logs and should be unique. The identifier is used to generate bundle name. |
+| name | yes | *string* | Short profile (application) name. |
+| description | no | *string* | Application description. |
+| targets | yes | *Target[]* | Targets. |
 
 Here is an example:
 
@@ -27,11 +28,11 @@ The profile specifies to sync file `text.txt` in directory `D:/temp/` in Windows
 
 Every target must have `type` to specify target type (see below). Depends on type every target has its own layout.
 
-| Property | Is Required | Description |
-| --- | --- | --- |
-| type | yes | Target type. See full list below. |
-| id | no | Optional target identifier. Usually needs for internal used. Appears in logs and used to format bundle. |
-| conditions | no | The list of conditions that must meet to run the target. |
+| Property | Is Required | Type | Description |
+| --- | --- | --- | --- |
+| type | yes | *string* | Target type. See full list below. |
+| id | no | *string* | Optional target identifier. Usually needs for internal used. Appears in logs and used to format bundle. |
+| conditions | no | *Condition[]* | The list of conditions that must meet to run the target. |
 
 ## Operation System Prefix
 
@@ -52,6 +53,8 @@ A property can be applied depends on current user operation system. For example 
 ## Targets
 
 ### `add-files-to-bundle`
+
+The target adds the specific files to a bundle.
 
 | Property | Is Required | Type | Examples | Description |
 | --- | --- | --- | --- | --- |
