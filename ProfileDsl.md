@@ -1,7 +1,7 @@
 The Synker Domain Specific Language (DSL) allows to write rule to specify how application settings are stored. The YAML itself is the array of profiles. Every profile has general properties and list of targets. Target specifies a set of files (usually) to be added to a bundle. The general properties are:
 
 | Property | Is Required | Description |
-| --- | --- | --- | --- |
+| --- | --- | --- |
 | id | yes | Profile identifier. It is shown in logs and should be unique. The identifier is used to generate bundle name. |
 | name | yes | Short profile (application) name. |
 | description | no | Application description. |
@@ -54,7 +54,7 @@ A property can be applied depends on current user operation system. For example 
 ### `add-files-to-bundle`
 
 | Property | Is Required | Type | Examples | Description |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | base-path | yes | *string* | `D:\test\`, `${folder:ApplicationData}\Code\User\`, `~/config/test/` | The base path of all setting files within target. |
 | files | yes | *string[]* | `~/ConEmu.xml` | The files patterns to be added to bundle. It should use relative path to `base-path`. |
 | skip-if-not-exists | no | *bool* | `yes` | Do not stop bundle processing if specific files do not exist. |
