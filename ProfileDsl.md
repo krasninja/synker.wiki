@@ -55,10 +55,11 @@ A property can be applied depends on current user operation system. For example 
 You can specify special string replaces in profile setup. The general format is `${name:arg1:arg2}`. There are following replacers available:
 
 - `folder`. The special system defined folders.
-  - `CommonApplicationData`. The directory that serves as a common repository for application-specific data that is used by all users.
-  - `CommonProgramFiles`. The directory for components that are shared across applications.
-  - `System`. The System directory.
-  - `UserProfile`. The user's profile folder.
+  - `ApplicationData`. The directory that serves as a common repository for application-specific data for the current roaming user. Example: `C:\Users\ted\AppData\Roaming`.
+  - `CommonApplicationData`. The directory that serves as a common repository for application-specific data that is used by all users. Example: `C:\ProgramData`.
+  - `CommonProgramFiles`. The directory for components that are shared across applications. Example: `C:\Program Files (x86)\Common Files`.
+  - `System`. The System directory. Example: `C:\WINDOWS\system32`.
+  - `UserProfile`. The user's profile folder. Example: `C:\Users\ted`.
 - `env`. Put environment variable.
 
 ## Targets
