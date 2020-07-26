@@ -1,7 +1,7 @@
 The Synker Domain Specific Language (DSL) allows to write rule to specify how application settings are stored. The YAML itself is the array of profiles. Every profile has general properties and list of targets. Target specifies a set of files (usually) to be added to a bundle. The general properties are:
 
 | Property | Is Required | Description |
-| --- | --- | --- |
+| --- | --- | --- | --- |
 | id | yes | Profile identifier. It is shown in logs and should be unique. The identifier is used to generate bundle name. |
 | name | yes | Short profile (application) name. |
 | description | no | Application description. |
