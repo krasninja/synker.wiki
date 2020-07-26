@@ -1,4 +1,4 @@
-The Synker Domain Specific Language (DSL) allows to write rule to specify how application settings are stored. The YAML itself is the array of profiles. Every profile has general properties and list of targets. The general properties are:
+The Synker Domain Specific Language (DSL) allows to write rule to specify how application settings are stored. The YAML itself is the array of profiles. Every profile has general properties and list of targets. Target specifies a set of files (usually) to be added to a bundle. The general properties are:
 
 | Property | Is Required | Description |
 | --- | --- | --- |
@@ -23,18 +23,24 @@ Here is an example:
 
 The profile specifies to sync file `text.txt` in directory `D:/temp/` in Windows or `/temp/` in Linux.
 
+Every target must have `type` to specify target type (see below). Depends on type every target has its own layout.
+
 ## Operation System Prefix
 
 A property can be applied depends on current user operation system. For example `base-path: /home/my-app` settings will be the same for every operation system. However, in Linux and Windows there can be different options. To make it differen use prefix with colon. The settings will not be applied on profile load on Windows if there is `linux:` prefix. There are following prefixes available;
 
 - `win`. Windows operation system. There are more specific options.
   - `winx86` for x86 platform;
-  - `winx64 for x64 platform;
+  - `winx64` for x64 platform;
   - `winarm32` for ARM x32 platform;
   - `winarm64` for ARM x64 platform;
 - `linux`. Linux operation system. There are more specific options.
   - `linuxx86` for x86 platform;
-  - `linuxx64 for x64 platform;
+  - `linuxx64` for x64 platform;
   - `linuxarm32` for ARM x32 platform;
   - `linuxarm64` for ARM x64 platform;
 - `macos` for macOS operation system.
+
+## Targets
+
+### `add-files-to-bundle`
