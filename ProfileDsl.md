@@ -23,11 +23,19 @@ Here is an example:
 
 The profile specifies to sync file `text.txt` in directory `D:/temp/` in Windows or `/temp/` in Linux.
 
+## General Target Options
+
 Every target must have `type` to specify target type (see below). Depends on type every target has its own layout.
+
+| Property | Is Required | Description |
+| --- | --- | --- |
+| type | yes | Target type. See full list below. |
+| id | no | Optional target identifier. Usually needs for internal used. Appears in logs and used to format bundle. |
+| conditions | no | The list of conditions that must meet to run the target. |
 
 ## Operation System Prefix
 
-A property can be applied depends on current user operation system. For example `base-path: /home/my-app` settings will be the same for every operation system. However, in Linux and Windows there can be different options. To make it differen use prefix with colon. The settings will not be applied on profile load on Windows if there is `linux:` prefix. There are following prefixes available;
+A property can be applied depends on current user operation system. For example `base-path: /home/my-app` settings will be the same for every operation system. However, in Linux and Windows there can be different options. To make it different use prefix with colon. The settings will not be applied on profile load on Windows if there is `linux:` prefix. There are following prefixes available;
 
 - `win`. Windows operation system. There are more specific options.
   - `winx86` for x86 platform;
@@ -44,3 +52,7 @@ A property can be applied depends on current user operation system. For example 
 ## Targets
 
 ### `add-files-to-bundle`
+
+| Property | Is Required | Description |
+| --- | --- | --- |
+| id | 
