@@ -2,7 +2,11 @@ The Synker Domain Specific Language (DSL) allows to write rule to specify how ap
 
 | Property | Is Required | Description |
 | --- | --- | --- |
-|id|yes|Profile identifier.|
+| id | yes | Profile identifier. It is shown in logs and should be unique. The identifier is used to generate bundle name. |
+| name | yes | Short profile (application) name. |
+| description | no | Application description. |
+
+Here is an example:
 
 ```yaml
 # Custom
@@ -12,6 +16,25 @@ The Synker Domain Specific Language (DSL) allows to write rule to specify how ap
   - type: add-files-to-bundle
     id: settings
     win:base-path: D:/temp/
+    linux:base-path: /temp/
     files:
       - ~/test.txt
 ```
+
+The profile specifies to sync file `text.txt` in directory `D:/temp/` in Windows or `/temp/` in Linux.
+
+## Operation System Prefix
+
+A property can be applied depends on current user operation system. For example `base-path: /home/my-app` settings will be the same for every operation system. However, in Linux and Windows there can be different options. To make it differen use prefix with colon. The settings will not be applied on profile load on Windows if there is `linux:` prefix. There are following prefixes available;
+
+- `win`. Windows operation system. There are more specific options.
+  - `winx86` for x86 platform;
+  - `winx64 for x64 platform;
+  - `winarm32` for ARM x32 platform;
+  - `winarm64` for ARM x64 platform;
+- `linux`. Linux operation system. There are more specific options.
+  - `linuxx86` for x86 platform;
+  - `linuxx64 for x64 platform;
+  - `linuxarm32` for ARM x32 platform;
+  - `linuxarm64` for ARM x64 platform;
+- `macos` for macOS operation system.
