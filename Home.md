@@ -10,6 +10,5 @@ Welcome to the Synker wiki!
 
 ## Main
 
-- [Configuration](Configuration)
 - [Command Line Options](CommandLineOptions)
 - [Profile DSL](ProfileDsl)
